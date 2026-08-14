@@ -1,0 +1,161 @@
+:root {
+  --bg: #12141a;
+  --surface: #1d2029;
+  --line: #2f3441;
+  --text: #eef1f6;
+  --muted: #99a1b3;
+  --x: #5fb3f5;
+  --o: #f5a35f;
+  --win: #3ba55d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem 1rem;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.app {
+  width: 100%;
+  max-width: 26rem;
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  letter-spacing: 0.02em;
+}
+
+.status {
+  margin: 0 0 1.25rem;
+  min-height: 1.6em;
+  font-size: clamp(1rem, 4.5vw, 1.25rem);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.status.is-over {
+  color: var(--text);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.cell {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--line);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--text);
+  font-size: clamp(2rem, 14vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.cell:hover:not([aria-disabled="true"]) {
+  background: #262b37;
+}
+
+.cell:focus-visible {
+  outline: 3px solid var(--x);
+  outline-offset: 2px;
+}
+
+.cell[aria-disabled="true"] {
+  cursor: default;
+}
+
+.cell.mark-x {
+  color: var(--x);
+}
+
+.cell.mark-o {
+  color: var(--o);
+}
+
+.cell.win {
+  border-color: var(--win);
+  background: rgba(59, 165, 93, 0.16);
+}
+
+.restart {
+  margin: 1.25rem 0 0;
+  padding: 0.6rem 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.restart:hover {
+  background: #262b37;
+}
+
+.restart:focus-visible {
+  outline: 3px solid var(--x);
+  outline-offset: 2px;
+}
+
+.score {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.score-item {
+  padding: 0.6rem 0.25rem;
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--surface);
+}
+
+.score-label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
+.score-value {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.hint {
+  margin: 1.25rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell {
+    transition: none;
+  }
+}
